@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>باقات فيّ اللهيبي</title>
+<link rel="icon" href="logo-s.webp">
+<style>
+@font-face{font-family:Fatimah;src:url(fatimah.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mikhak;src:url(mikhak.woff2) format("woff2");font-display:swap}
+:root{--navy:#1E3363;--wine:#9F1828;--blush:#F2AFBC;--rose:#F9CBD6;--oat:#F2E0D2;--paper:#FBF5EF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--navy);font-family:Mikhak,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.f{font-family:Fatimah,Mikhak,serif;font-weight:700;line-height:1.3}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+a{color:inherit}
+
+/* top bar */
+.bar{background:var(--wine);color:var(--oat);text-align:center;font-size:14px;padding:9px 16px}
+header{padding:34px 0 10px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:46px;height:46px;border-radius:50%}
+.brand b{font-family:Fatimah;font-size:20px}
+.brand span{display:block;font-size:13px;opacity:.75}
+
+/* hero */
+.hero{padding:46px 0 26px;text-align:center}
+.tag{display:inline-block;border:1.5px dashed var(--wine);color:var(--wine);border-radius:999px;padding:4px 16px;font-size:13px;margin-bottom:16px}
+.hero h1{font-size:clamp(32px,5vw,52px)}
+.hero h1 em{font-style:normal;color:var(--wine);background:linear-gradient(transparent 62%,var(--rose) 62%)}
+.hero p{max-width:600px;margin:14px auto 0;font-size:17px;opacity:.85}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin:30px 0 8px}
+.seg{display:flex;background:#fff;border:1.5px solid var(--oat);border-radius:999px;padding:4px}
+.seg button{font:inherit;border:0;background:none;color:var(--navy);padding:8px 18px;border-radius:999px;cursor:pointer;font-size:15px}
+.seg button.on{background:var(--navy);color:#fff}
+.tog{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--oat);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:15px;user-select:none}
+.sw{width:42px;height:24px;border-radius:999px;background:var(--oat);position:relative;transition:.2s}
+.sw:after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s}
+.tog.on .sw{background:var(--wine)}
+.tog.on .sw:after{right:21px}
+.hint{text-align:center;font-size:13px;opacity:.7;margin-top:4px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0 10px}
+.card{background:#fff;border-radius:26px;padding:28px 24px;border:1.5px solid var(--oat);position:relative;display:flex;flex-direction:column}
+.card.hot{border-color:var(--wine);box-shadow:0 14px 40px -18px rgba(159,24,40,.45)}
+.ribbon{position:absolute;top:-13px;right:24px;background:var(--wine);color:var(--oat);font-size:12px;padding:3px 14px;border-radius:999px}
+.card .lvl{font-size:13px;color:var(--wine)}
+.card h3{font-size:28px;margin:2px 0 6px}
+.card .who{font-size:14.5px;opacity:.8;min-height:50px}
+.price{margin:18px 0 4px;font-family:Fatimah;font-size:42px;color:var(--navy)}
+.price small{font-family:Mikhak;font-size:15px;opacity:.7;margin-right:4px}
+.per{font-size:13px;opacity:.65}
+.card ul{list-style:none;margin:18px 0 22px;display:grid;gap:8px;font-size:15px}
+.card li{display:flex;gap:9px;align-items:flex-start}
+.card li:before{content:"";flex:none;width:18px;height:18px;margin-top:5px;border-radius:50%;background:var(--rose) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.2l2.6 2.6L13 6.4' fill='none' stroke='%239F1828' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.card li.no{opacity:.38}
+.card li.no:before{background:var(--oat)}
+.btn{margin-top:auto;display:block;text-align:center;text-decoration:none;background:var(--navy);color:#fff;border-radius:999px;padding:12px;font-size:15px}
+.card.hot .btn{background:var(--wine)}
+
+/* note */
+.note{background:var(--oat);border-radius:22px;padding:22px 26px;margin:20px 0 0;display:flex;gap:16px;align-items:flex-start}
+.note .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--wine);color:var(--oat);display:grid;place-items:center;font-family:Fatimah;font-size:20px}
+.note h3{font-size:19px;margin-bottom:4px}
+.note p{font-size:15px}
+
+/* compare table */
+section{padding:56px 0 0}
+.sh{text-align:center;margin-bottom:24px}
+.sh h2{font-size:clamp(26px,3.6vw,36px)}
+.sh p{opacity:.75;margin-top:6px}
+.tbl{background:#fff;border-radius:26px;border:1.5px solid var(--oat);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:14px 16px;text-align:center;border-bottom:1px solid var(--paper)}
+th{font-family:Fatimah;font-size:18px;background:var(--paper)}
+td:first-child,th:first-child{text-align:right;width:44%}
+tr:last-child td{border-bottom:0}
+.grp td{background:var(--paper);font-size:13px;color:var(--wine);text-align:right;padding:8px 16px}
+.y{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--rose) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.2l2.6 2.6L13 6.4' fill='none' stroke='%239F1828' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;vertical-align:middle}
+.n{display:inline-block;width:14px;height:2px;background:var(--oat);vertical-align:middle}
+td.hotc{background:rgba(249,203,214,.18)}
+
+/* month flow */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:#fff;border:1.5px solid var(--oat);border-radius:22px;padding:20px}
+.step .wk{display:inline-block;font-size:12px;background:var(--navy);color:#fff;border-radius:999px;padding:2px 12px;margin-bottom:10px}
+.step h3{font-size:19px;margin-bottom:4px}
+.step p{font-size:14.5px;opacity:.82}
+
+/* one-time */
+.once{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.box{background:#fff;border:1.5px solid var(--oat);border-radius:26px;padding:24px}
+.box h3{font-size:22px}
+.box .sub{font-size:14px;opacity:.75;margin:2px 0 14px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-top:1px dashed var(--oat);font-size:15px}
+.row:first-of-type{border-top:0}
+.row b{font-family:Fatimah;font-size:21px;white-space:nowrap}
+.row b s{font-family:Mikhak;font-size:13px;opacity:.5;margin-left:6px}
+.row span small{display:block;font-size:13px;opacity:.65}
+.box.wide{grid-column:1/-1}
+.box.wide .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px}
+.box.wide .row:first-of-type{border-top:1px dashed var(--oat)}
+.box.wide .rows .row:nth-child(-n+3){border-top:0}
+
+/* cta */
+.cta{margin:64px 0 0;background:var(--navy);color:var(--oat);border-radius:32px;padding:44px 28px;text-align:center;position:relative;overflow:hidden}
+.cta:before,.cta:after{content:"";position:absolute;border-radius:50%;background:var(--wine);opacity:.55}
+.cta:before{width:220px;height:220px;top:-90px;left:-60px}
+.cta:after{width:120px;height:120px;bottom:-50px;right:40px;background:var(--blush);opacity:.25}
+.cta>*{position:relative}
+.cta h2{font-size:clamp(26px,3.6vw,36px);color:#fff}
+.cta p{margin:8px auto 22px;max-width:520px;opacity:.85}
+.cta a{display:inline-block;background:var(--blush);color:var(--navy);text-decoration:none;border-radius:999px;padding:13px 30px;font-size:16px}
+footer{text-align:center;font-size:13px;opacity:.6;padding:30px 0 40px}
+
+
+.grpt{font-size:22px;margin:30px 0 14px;display:flex;align-items:center;gap:10px}
+.grpt:after{content:"";flex:1;border-top:1.5px dashed var(--oat)}
+.svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.svc{background:#fff;border:1.5px solid var(--oat);border-radius:24px;padding:22px;display:flex;flex-direction:column;position:relative}
+.stag{position:absolute;top:-11px;right:20px;background:var(--blush);color:var(--navy);font-size:12px;padding:2px 12px;border-radius:999px}
+.svh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.svh h4{font-family:Fatimah;font-size:21px}
+.svh b{font-family:Fatimah;font-size:24px;white-space:nowrap;color:var(--wine)}
+.svh b small{font-family:Mikhak;font-size:12px;color:var(--navy);opacity:.6}
+.svh b s{font-family:Mikhak;font-size:13px;color:var(--navy);opacity:.45;margin-right:6px}
+.svc p{font-size:14.5px;opacity:.82;margin:6px 0 12px}
+.get{font-size:12px;color:var(--wine)}
+.svc ul{list-style:none;margin:6px 0 16px;display:grid;gap:5px;font-size:14.5px}
+.svc li{padding-right:16px;position:relative}
+.svc li:before{content:"";position:absolute;right:0;top:11px;width:7px;height:7px;border-radius:50%;background:var(--blush)}
+.sbtn{margin-top:auto;align-self:flex-start;text-decoration:none;border:1.5px solid var(--navy);border-radius:999px;padding:7px 20px;font-size:14px}
+.ctab{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ctab button,.ctab a{font:inherit;cursor:pointer;border:0;display:inline-block;text-decoration:none;border-radius:999px;padding:13px 30px;font-size:16px}
+.ctab button{background:var(--blush);color:var(--navy)}
+.cta .ctab a{background:transparent;border:1.5px solid var(--oat);color:var(--oat)}
+.fab{position:fixed;left:18px;bottom:18px;z-index:20;font:inherit;border:0;cursor:pointer;background:var(--wine);color:var(--oat);border-radius:999px;padding:12px 20px;font-size:15px;box-shadow:0 10px 30px -10px rgba(159,24,40,.6)}
+.qz{position:fixed;inset:0;background:rgba(30,51,99,.45);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.qz.on{display:flex}
+.qbox{background:var(--paper);border-radius:28px;max-width:560px;width:100%;padding:28px 24px;position:relative;max-height:92vh;overflow:auto}
+.qx{position:absolute;top:14px;left:16px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--navy)}
+.qstep{font-size:12px;color:var(--wine)}
+.qbox h3{font-size:24px;margin:4px 0 16px}
+.qopts{display:grid;gap:10px}
+.qopts button{font:inherit;text-align:right;background:#fff;border:1.5px solid var(--oat);border-radius:16px;padding:13px 16px;cursor:pointer;font-size:15px;color:var(--navy)}
+.qopts button:hover{border-color:var(--wine)}
+.qcs{display:grid;gap:12px}
+.qc{background:#fff;border:1.5px solid var(--oat);border-radius:18px;padding:16px}
+.qc.a{border-color:var(--wine)}
+.ql{font-size:12px;color:var(--wine)}
+.qc .qn{font-family:Fatimah;font-size:22px}
+.qc .pr{font-family:Fatimah;font-size:17px;opacity:.85}
+.qc p{font-size:14px;margin:6px 0 10px;opacity:.85}
+.qc a{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;border-radius:999px;padding:7px 20px;font-size:14px}
+.qc.a a{background:var(--wine);color:var(--oat)}
+.qadd{margin-top:12px;background:var(--rose);border-radius:14px;padding:10px 14px;font-size:14px}
+.qadd b{font-weight:normal;color:var(--wine)}
+.qres .big{font-family:Fatimah;font-size:30px;color:var(--wine)}
+.qres p{margin:8px 0 18px}
+.qres .pr{font-family:Fatimah;font-size:22px}
+.qres a{display:inline-block;background:var(--wine);color:var(--oat);text-decoration:none;border-radius:999px;padding:11px 24px;margin-left:8px}
+.qres button{font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--navy);margin-top:10px}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:6px;flex-wrap:wrap;font-size:14px}
+.nav a{text-decoration:none;padding:7px 14px;border-radius:999px}
+.nav a:hover{background:var(--oat)}
+.nav .pf{border:1.5px solid var(--navy)}
+.hero{position:relative;padding:60px 0 30px}
+.hero>*{position:relative;z-index:1}
+.blob{position:absolute!important;z-index:0!important;border-radius:50%;filter:blur(2px);opacity:.55;animation:fl 9s ease-in-out infinite}
+.b1{width:180px;height:180px;background:var(--rose);top:10px;right:6%}
+.b2{width:120px;height:120px;background:var(--oat);bottom:0;left:8%;animation-delay:-4s}
+.spark{position:absolute!important;z-index:0!important;width:16px;height:16px;background:var(--wine);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 3s ease-in-out infinite}
+.s1{top:40px;left:22%}.s2{top:150px;right:20%;width:10px;height:10px;animation-delay:-1s;background:var(--blush)}.s3{bottom:30px;right:34%;width:12px;height:12px;animation-delay:-2s}
+@keyframes fl{50%{transform:translateY(-14px) scale(1.04)}}
+@keyframes tw{50%{transform:scale(.5) rotate(45deg);opacity:.4}}
+.hbtns{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.pri{font:inherit;cursor:pointer;border:0;background:var(--wine);color:var(--oat);border-radius:999px;padding:13px 28px;font-size:16px;box-shadow:0 12px 30px -12px rgba(159,24,40,.7);transition:.2s;position:relative;overflow:hidden}
+.pri:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:sh 3.2s ease-in-out infinite}
+@keyframes sh{0%,60%{left:-60%}100%{left:130%}}
+.pri:hover{transform:translateY(-2px)}
+.sec{text-decoration:none;border:1.5px solid var(--navy);border-radius:999px;padding:12px 26px;font-size:16px}
+.promo{display:flex;align-items:center;gap:22px;background:#fff;border:1.5px dashed var(--wine);border-radius:28px;padding:22px 26px;margin:24px 0 0}
+.pic{flex:none;width:84px;height:84px;border-radius:24px;background:var(--rose);display:grid;place-items:center;text-align:center;line-height:1}
+.pic span{font-family:Fatimah;font-size:36px;color:var(--wine)}.pic small{display:block;font-size:12px}
+.ptx{flex:1}.ptx h3{font-size:21px}.ptx p{font-size:14.5px;opacity:.82;margin:2px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:12px;background:var(--paper);border-radius:999px;padding:3px 12px}
+.fit{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:13.5px!important;opacity:1!important}
+.fit b{color:var(--wine);font-weight:normal;margin-left:4px}
+.card,.svc,.step{transition:transform .25s,box-shadow .25s}
+.card:hover,.svc:hover,.step:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(30,51,99,.35)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.price span{display:inline-block;transition:transform .25s}
+.price span.bump{animation:bp .35s}
+@keyframes bp{40%{transform:scale(1.12);color:var(--wine)}}
+.pfl{display:block;margin-top:16px;color:var(--oat);font-size:14px;opacity:.85}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0 22px}
+.tabs button{font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--oat);color:var(--navy);border-radius:999px;padding:9px 20px;font-size:15px}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabp{animation:fi .35s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.more{font:inherit;background:none;border:0;color:var(--wine);cursor:pointer;font-size:13.5px;padding:0;margin:-8px 0 14px;align-self:flex-start;text-decoration:underline}
+.svc li.hid{display:none}
+.cmp{margin-top:30px}
+.cmp summary{cursor:pointer;list-style:none;text-align:center;font-family:Fatimah;font-size:20px;background:#fff;border:1.5px solid var(--oat);border-radius:999px;padding:12px 20px;width:max-content;margin:0 auto 18px}
+.cmp summary::-webkit-details-marker{display:none}
+.cmp summary:after{content:" +";color:var(--wine)}
+.cmp[open] summary:after{content:" −"}
+.gift{color:var(--wine);font-weight:normal}
+
+@media(max-width:860px){.promo{flex-direction:column;text-align:center}.chips{justify-content:center}header{justify-content:center}}
+
+@media(max-width:860px){
+ .cards{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .once{grid-template-columns:1fr}
+ .box.wide .rows{grid-template-columns:1fr}
+ .box.wide .rows .row:nth-child(-n+3){border-top:1px dashed var(--oat)}
+ .box.wide .rows .row:first-child{border-top:0}
+ .card .who{min-height:0}
+ th,td{padding:11px 8px;font-size:13.5px}
+ th{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="bar">حجوزات يناير مفتوحة، والمقاعد محدودة</div>
+
+<div class="wrap">
+<header>
+ <div class="brand">
+  <img src="logo-s.webp" alt="">
+  <div><b>فيّ اللهيبي</b><span>أبني للمشاريع ولمقدّمي الخدمات محتوى يبيّن قيمتهم</span></div>
+ </div>
+ <nav class="nav">
+  <a href="#monthly">الباقات الشهرية</a><a href="#once">لمرة وحدة</a><a href="#design">التصميم</a>
+  <a class="pf" href="https://www.behance.net/faidesigner" target="_blank">ملف أعمالي</a>
+ </nav>
+</header>
+
+<div class="hero">
+ <i class="blob b1"></i><i class="blob b2"></i><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i>
+ <span class="tag">باقات ٢٠٢٧</span>
+ <h1>كم تبي مني <em>أسوي عنك؟</em></h1>
+ <p>من خطة تمشي عليها، لين حساب أمسكه عنك كامل. وكل شي بدون تصوير.</p>
+ <div class="hbtns"><button class="quizopen pri">ساعدني أختار</button><a href="#monthly" class="sec">شوف الباقات</a></div>
+</div>
+
+<div class="promo rv">
+ <div class="pic"><span>٤</span><small>أسئلة</small></div>
+ <div class="ptx">
+  <h3>ما تدري وش تحتاج بالضبط؟</h3>
+  <p>جاوب على ٤ أسئلة سريعة عن مشروعك، ويطلع لك أنسب خيارين بأسعارهم، بدون ما تقرأ الصفحة كلها.</p>
+  <div class="chips"><span>حساب جديد</span><span>محتوى كل شهر</span><span>صور منتجات</span><span>واجهة متجر</span><span>تصاميم</span></div>
+ </div>
+ <button class="quizopen pri">ابدأ الأسئلة</button>
+</div>
+
+<div id="monthly" class="sh rv" style="margin-top:56px"><h2>الباقات الشهرية</h2><p>اختر عدد القطع والمنصات، والسعر يتحدث مباشرة</p></div>
+<div class="controls">
+ <div class="seg" id="sizes">
+  <button data-s="15" class="on">١٥ قطعة</button>
+  <button data-s="20">٢٠ قطعة</button>
+  <button data-s="30">٣٠ قطعة</button>
+ </div>
+ <div class="seg" id="plats">
+  <button data-n="1" class="on">منصة وحدة</button>
+  <button data-n="2">منصتين</button>
+  <button data-n="3">٣ منصات</button>
+ </div>
+</div>
+<p class="hint" id="hint"></p>
+
+<div class="cards rv">
+ <div class="card">
+  <span class="lvl">أكتب لك</span>
+  <h3>خطة</h3>
+  <p class="who">تعرف تصمم وتنشر، بس تبي أحد يقول لك وش تنزل وكيف تقوله.</p>
+  <div class="price"><span data-p="plan"></span><small>ريال / شهريًا</small></div>
+  <div class="per" data-per="plan"></div>
+  <ul>
+   <li>تحليل الحساب وقيمة المشروع</li>
+   <li>خطة المحتوى الشهرية</li>
+   <li>الأفكار والكابشنات مكتوبة</li>
+   <li>سكربتات الريلز</li>
+   <li class="no">التصاميم وصور المنتجات</li>
+   <li class="no">النشر والتقرير</li>
+  </ul>
+  <a class="btn" data-wa="خطة" href="#">احجز باقة خطة</a>
+ </div>
+
+ <div class="card">
+  <span class="lvl">أكتب وأصمم</span>
+  <h3>جاهز للنشر</h3>
+  <p class="who">تبي كل شي جاهز، وأنت بس تنشره في وقته.</p>
+  <div class="price"><span data-p="ready"></span><small>ريال / شهريًا</small></div>
+  <div class="per" data-per="ready"></div>
+  <ul>
+   <li>كل اللي في باقة خطة</li>
+   <li>التصاميم والكاروسيل</li>
+   <li>صور المنتجات بالذكاء الاصطناعي</li>
+   <li>ترتيب لقطات الريلز</li>
+   <li class="no">النشر والتقرير</li>
+  </ul>
+  <a class="btn" data-wa="جاهز للنشر" href="#">احجز جاهز للنشر</a>
+ </div>
+
+ <div class="card hot">
+  <span class="ribbon">الأكثر طلبًا</span>
+  <span class="lvl">أسوي كل شي</span>
+  <h3>إدارة</h3>
+  <p class="who">ما عندك وقت، وتبي أحد يمسك الحساب كامل ويرجع لك بالنتيجة.</p>
+  <div class="price"><span data-p="manage"></span><small>ريال / شهريًا</small></div>
+  <div class="per" data-per="manage"></div>
+  <ul>
+   <li>كل اللي في جاهز للنشر</li>
+   <li>الجدولة والنشر</li>
+   <li>متابعة التفاعل</li>
+   <li>تقرير شهري وتحسين للشهر الجاي</li>
+   <li><b class="gift">هدية:</b> ترتيب الحساب مع أول شهر (تحليل، وبايو، وهايلايت)</li>
+  </ul>
+  <a class="btn" data-wa="إدارة" href="#">احجز باقة الإدارة</a>
+ </div>
+</div>
+
+<div class="note rv">
+ <div class="ic">؟</div>
+ <div>
+  <h3>وش يعني "قطعة"؟</h3>
+  <p>القطعة ممكن تكون تصميم، أو كاروسيل، أو ريل من لقطات مشروعك أو لقطات جاهزة، أو صورة منتج بالذكاء الاصطناعي، أو محتوى مكتوب. وتتوزع حسب احتياج مشروعك كل شهر، ما فيه تقسيم ثابت. وكل الباقات بدون تصوير.</p>
+ </div>
+</div>
+
+<section>
+ <details class="cmp rv"><summary>شوف المقارنة كاملة بين الباقات</summary>
+ <div class="tbl">
+ <table>
+  <thead><tr><th></th><th>خطة</th><th>جاهز للنشر</th><th>إدارة</th></tr></thead>
+  <tbody>
+   <tr class="grp"><td colspan="4">الاستراتيجية</td></tr>
+   <tr><td>تحليل الحساب من البريف</td><td><i class="y"></i></td><td><i class="y"></i></td><td class="hotc"><i class="y"></i></td></tr>
+   <tr><td>تحديد قيمة المشروع ومحاور المحتوى</td><td><i class="y"></i></td><td><i class="y"></i></td><td class="hotc"><i class="y"></i></td></tr>
+   <tr><td>خطة المحتوى الشهرية</td><td><i class="y"></i></td><td><i class="y"></i></td><td class="hotc"><i class="y"></i></td></tr>
+   <tr class="grp"><td colspan="4">الكتابة</td></tr>
+   <tr><td>الأفكار والكابشنات</td><td><i class="y"></i></td><td><i class="y"></i></td><td class="hotc"><i class="y"></i></td></tr>
+   <tr><td>سكربتات الريلز</td><td><i class="y"></i></td><td><i class="y"></i></td><td class="hotc"><i class="y"></i></td></tr>
+   <tr class="grp"><td colspan="4">التصميم والصور</td></tr>
+   <tr><td>التصاميم والكاروسيل</td><td><i class="n"></i></td><td><i class="y"></i></td><td class="hotc"><i class="y"></i></td></tr>
+   <tr><td>صور المنتجات بالذكاء الاصطناعي</td><td><i class="n"></i></td><td><i class="y"></i></td><td class="hotc"><i class="y"></i></td></tr>
+   <tr><td>ترتيب لقطات الريلز</td><td><i class="n"></i></td><td><i class="y"></i></td><td class="hotc"><i class="y"></i></td></tr>
+   <tr class="grp"><td colspan="4">النشر والمتابعة</td></tr>
+   <tr><td>الجدولة والنشر</td><td><i class="n"></i></td><td><i class="n"></i></td><td class="hotc"><i class="y"></i></td></tr>
+   <tr><td>متابعة التفاعل</td><td><i class="n"></i></td><td><i class="n"></i></td><td class="hotc"><i class="y"></i></td></tr>
+   <tr><td>تقرير شهري وتحسين للشهر الجاي</td><td><i class="n"></i></td><td><i class="n"></i></td><td class="hotc"><i class="y"></i></td></tr>
+   <tr><td>ترتيب الحساب مع أول شهر (هدية)</td><td><i class="n"></i></td><td><i class="n"></i></td><td class="hotc"><i class="y"></i></td></tr>
+  </tbody>
+ </table>
+ </div>
+</details>
+</section>
+
+<section>
+ <div class="sh rv"><h2>كيف يمشي شهر الإدارة</h2><p>كل شهر له نفس الإيقاع، عشان تعرف وش يصير في حسابك</p></div>
+ <div class="steps rv">
+  <div class="step"><span class="wk">الأسبوع ١</span><h3>نفهم</h3><p>أفهم مشروعك من البريف، وأحدد قيمته ومحاوره، ونعتمد الخطة سوا.</p></div>
+  <div class="step"><span class="wk">الأسبوع ٢</span><h3>نجهز</h3><p>أكتب وأصمم وأجهز الصور والريلز.</p></div>
+  <div class="step"><span class="wk">الأسبوع ٣</span><h3>ننشر</h3><p>أجدول وأنشر وأتابع التفاعل.</p></div>
+  <div class="step"><span class="wk">الأسبوع ٤</span><h3>نقيس</h3><p>تقرير: وش اشتغل، ووش نغير الشهر الجاي.</p></div>
+ </div>
+</section>
+
+<section id="once">
+ <div class="sh rv"><h2>خدمات لمرة وحدة</h2><p>لو تبي شي محدد بدون باقة شهرية</p></div>
+
+ <div class="tabs rv" role="tablist"><button class="on" data-t="0">للحساب</button><button data-t="1">صور المنتجات والريلز</button><button data-t="2" id="design">التصميم</button></div>
+ <div class="tabp" data-t="0"><div class="svcs">
+<div class="svc rv"><span class="stag">سعر يناير</span><div class="svh"><h4>جلسة التحويلة</h4><b>٤٦٠<s>٥٠٠</s></b></div><p>ساعتين على زوم، وتقدر تقسمها جلستين. قبل الجلسة أراجع حسابك وأجهز لك ملف تحليل، وفي الجلسة نناقشه ونطلع بالحل.</p><p class="fit"><b>تناسبك إذا</b> حسابك شغال بس ما تدري وش الغلط، وتبي تنفذ بنفسك.</p><span class="get">تستلم</span><ul><li>مراجعة كاملة لحسابك قبل الجلسة</li><li>ملف تحليل: المشكلة، وأسبابها، والحلول</li><li>جملة قيمة مشروعك وبايو جديد</li><li>خطة واستراتيجية محتوى للشهر</li><li>تسجيل الجلسة كاملة ترجع له متى ما تبي</li><li>متابعة على الواتساب لمدة أسبوع</li></ul><a class="sbtn" data-ask="جلسة التحويلة" href="#">اطلبها</a></div><div class="svc rv"><div class="svh"><h4>باقة التأسيس</h4><b>١٩٩٠ <small>لمنصة</small></b></div><p>أرتب حسابك كامل من البايو لين أول شهر محتوى، وأنت تكمل بعدها.</p><p class="fit"><b>تناسبك إذا</b> مشروعك جديد قبل الإطلاق، أو حسابك ما يمثلك وتبي تبدأ من جديد.</p><span class="get">تستلم</span><ul><li>بايو مكتوب يوضح قيمتك</li><li>أغلفة الهايلايت ونصوصها</li><li>ستوريات الهايلايت مصممة</li><li>قالب ستوري بهويتك تستخدمه دايم</li><li>٣ منشورات مثبتة مصممة</li><li>اتجاه بصري للحساب: الألوان والأسلوب</li><li>٦ صور منتجات بالذكاء الاصطناعي</li><li>خطة محتوى أول شهر</li><li>لمنصتين: ٣٢٠٠ ريال</li></ul><a class="sbtn" data-ask="باقة التأسيس" href="#">اطلبها</a></div>
+ </div>
+
+ </div><div class="tabp" data-t="1" hidden><div class="svcs">
+<div class="svc rv"><div class="svh"><h4>جلسة المنتج</h4><b>٤٥٠</b></div><p>صور فخمة لمنتجك بدون تصوير.</p><p class="fit"><b>تناسبك إذا</b> عندك منتج أو منتجين صورهم عادية.</p><span class="get">تستلم</span><ul><li>٦ صور بالذكاء الاصطناعي</li><li>أسلوب يناسب هوية منتجك</li><li>مقاسات المتجر والسوشال</li></ul><a class="sbtn" data-ask="جلسة المنتج" href="#">اطلبها</a></div><div class="svc rv"><div class="svh"><h4>جلسة الإطلاق</h4><b>٨٥٠</b></div><p>صور كلها من نفس العالم البصري، تخلي إطلاقك يبان مرتب.</p><p class="fit"><b>تناسبك إذا</b> بتطلق منتج جديد أو حملة.</p><span class="get">تستلم</span><ul><li>١٢ صورة بأسلوب واحد متناسق</li><li>صور للمنتج لحاله، وصور بأجواء استخدامه</li><li>مقاسات المتجر والسوشال</li></ul><a class="sbtn" data-ask="جلسة الإطلاق" href="#">اطلبها</a></div><div class="svc rv"><span class="stag">الأكثر طلبًا في المواسم</span><div class="svh"><h4>جلسة الموسم</h4><b>١٨٠٠</b></div><p>صور منتجاتك بأجواء المناسبة، بأسلوب يناسب توجه منتجك.</p><p class="fit"><b>تناسبك إذا</b> عندك رمضان أو العيد أو اليوم الوطني أو الجمعة البيضاء.</p><span class="get">تستلم</span><ul><li>٢٥ صورة بأجواء الموسم</li><li>٣ ريلز قصيرة متحركة من الصور</li><li>مقاسات المتجر والسوشال والستوري</li></ul><a class="sbtn" data-ask="جلسة الموسم" href="#">اطلبها</a></div><div class="svc rv"><div class="svh"><h4>ريلز المنتجات</h4><b>٥٩٠</b></div><p>ريلز قصيرة لمنتجاتك، بدون تصوير.</p><p class="fit"><b>تناسبك إذا</b> تبي فيديو ينزل بدون ما تصور.</p><span class="get">تستلم</span><ul><li>٤ ريلز من صور منتجاتك أو لقطاتك</li><li>نص على الشاشة يبيّن ميزة المنتج</li><li>موسيقى ومؤثرات تناسب أسلوبك</li></ul><a class="sbtn" data-ask="ريلز المنتجات" href="#">اطلبها</a></div>
+ </div>
+
+ </div><div class="tabp" data-t="2" hidden><div class="svcs">
+<div class="svc rv"><div class="svh"><h4>هوية السوشال</h4><b>٨٩٠</b></div><p>قوالب بهويتك تستخدمها كل يوم، عشان حسابك يبان موحد حتى لو صممت بنفسك.</p><p class="fit"><b>تناسبك إذا</b> تبي تصمم بنفسك، بس بشكل مرتب وموحد.</p><span class="get">تستلم</span><ul><li>قالب منشور بـ٣ أشكال</li><li>قالب كاروسيل</li><li>قالب ستوري بـ٣ أشكال</li><li>أغلفة الهايلايت</li><li>ملفات كانفا تعدل عليها بنفسك</li></ul><a class="sbtn" data-ask="هوية السوشال" href="#">اطلبها</a></div><div class="svc rv"><div class="svh"><h4>تصاميم السوشال</h4><b>٩٩٠ <small>١٠ تصاميم</small></b></div><p>منشورات وكاروسيل بهويتك، جاهزة تنشرها.</p><p class="fit"><b>تناسبك إذا</b> عندك محتوى مكتوب، وتبي أحد يصممه.</p><span class="get">تستلم</span><ul><li>١٠ تصاميم بـ٩٩٠، أو ٢٠ تصميم بـ١٧٩٠</li><li>الكتابة على التصاميم</li><li>تعديلين على كل تصميم</li></ul><a class="sbtn" data-ask="تصاميم السوشال" href="#">اطلبها</a></div><div class="svc rv"><div class="svh"><h4>واجهة المتجر</h4><b>١٤٩٠</b></div><p>لمتجرك في سلة أو زد، خصوصًا لو جديد. واجهة كاملة تبيّن مستوى منتجاتك من أول نظرة، مو بنرات بس.</p><p class="fit"><b>تناسبك إذا</b> متجرك جديد، أو شكله ما يعكس مستوى منتجاتك.</p><span class="get">تستلم</span><ul><li>٥ بنرات للرئيسية بنسخة جوال وكمبيوتر</li><li>صور منتجات بخلفية موحدة لين ٢٠ منتج</li><li>صور الأقسام بنفس الأسلوب</li><li>ألوان وأسلوب موحد للمتجر</li></ul><a class="sbtn" data-ask="واجهة المتجر" href="#">اطلبها</a></div><div class="svc rv"><div class="svh"><h4>تصاميم المناسبة</h4><b>٧٩٠</b></div><p>كل اللي تحتاجه لمناسبة وحدة، بهويتك وأجواء المناسبة.</p><p class="fit"><b>تناسبك إذا</b> عندك مناسبة قريبة وتبي حضور مرتب فيها.</p><span class="get">تستلم</span><ul><li>٦ منشورات</li><li>٤ ستوريات</li><li>بنر للمتجر</li></ul><a class="sbtn" data-ask="تصاميم المناسبة" href="#">اطلبها</a></div><div class="svc rv"><div class="svh"><h4>تصاميم الإعلانات</h4><b>٦٩٠</b></div><p>تصاميم مخصصة للإعلانات الممولة، مكتوب عليها عرضك بوضوح.</p><p class="fit"><b>تناسبك إذا</b> بتطلق إعلان في سناب أو إنستقرام أو تيك توك.</p><span class="get">تستلم</span><ul><li>٦ تصاميم بمقاسات الإعلانات</li><li>نسختين لكل تصميم للمقارنة</li><li>نص إعلاني قصير على التصميم</li></ul><a class="sbtn" data-ask="تصاميم الإعلانات" href="#">اطلبها</a></div><div class="svc rv"><div class="svh"><h4>البروفايل أو المنيو</h4><b>١٢٩٠</b></div><p>ملف تعريفي لمشروعك أو منيو، بهويتك وجاهز للطباعة والإرسال.</p><p class="fit"><b>تناسبك إذا</b> تتعامل مع شركات أو جهات، أو عندك منيو يحتاج ترتيب.</p><span class="get">تستلم</span><ul><li>لين ١٢ صفحة</li><li>كتابة نصوص التعريف</li><li>نسخة للطباعة ونسخة للجوال</li></ul><a class="sbtn" data-ask="البروفايل أو المنيو" href="#">اطلبها</a></div>
+ </div></div>
+</section>
+
+<div class="cta rv">
+ <h2>محتار أي باقة تناسبك؟</h2>
+ <p>جاوب على ٤ أسئلة سريعة، ويطلع لك أنسب خيارين لمشروعك.</p>
+ <div class="ctab"><button class="quizopen">ساعدني أختار</button><a id="ask" href="#">كلمني على الواتساب</a></div><a class="pfl" href="https://www.behance.net/faidesigner" target="_blank">شوف ملف أعمالي</a>
+</div>
+
+<footer>الأسعار بالريال السعودي · faialluhiby_@ · failuhaybi.sa</footer>
+</div>
+
+
+<button class="fab quizopen">محتار؟</button>
+<div class="qz" id="qz"><div class="qbox"><button class="qx" id="qx" aria-label="إغلاق">×</button><div id="qbody"></div></div></div>
+<script>
+var P={plan:{15:590,20:790,30:1090},ready:{15:1190,20:1550,30:2090},manage:{15:1690,20:2190,30:2990}};
+var M={1:1,2:1.6,3:2.1},size=15,n=1,WA="966569035052";
+var PL={1:"منصة وحدة",2:"منصتين",3:"٣ منصات"};
+var HINT={1:"الأسعار لمنصة وحدة تختارها: إنستقرام، أو تيك توك، أو سناب شات، أو إكس",2:"الأسعار لمنصتين، والعدد لكل منصة",3:"الأسعار لـ٣ منصات، والعدد لكل منصة"};
+function ar(x){return String(x).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
+function wa(t){return"https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
+function price(k){var p=P[k][size];return n===1?p:Math.round(p*M[n]/50)*50}
+function render(){
+ for(var k in P){
+  var el=document.querySelector('[data-p="'+k+'"]');el.textContent=ar(price(k));el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
+  document.querySelector('[data-per="'+k+'"]').textContent=n===1?(ar(size)+" قطعة لمنصة وحدة"):("ل"+PL[n]+"، "+ar(size)+" قطعة لكل منصة");
+ }
+ document.getElementById("hint").textContent=HINT[n];
+ document.querySelectorAll("[data-wa]").forEach(function(a){
+  a.href=wa("هلا فيّ، أبي أحجز باقة "+a.dataset.wa+"، "+size+" قطعة، "+PL[n]+".");
+ });
+}
+function seg(id,fn){document.querySelectorAll("#"+id+" button").forEach(function(b){
+ b.onclick=function(){document.querySelectorAll("#"+id+" button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");fn(b);render()};
+})}
+seg("sizes",function(b){size=+b.dataset.s});
+seg("plats",function(b){n=+b.dataset.n});
+document.getElementById("ask").href=wa("هلا فيّ، محتار أي باقة تناسبني. مشروعي: ");
+render();
+
+
+var ST={},LV={plan:"خطة",ready:"جاهز للنشر",manage:"إدارة"},LVO=["plan","ready","manage"];
+var STEPS={
+ type:{q:"وش نوع مشروعك؟",k:"type",o:[["متجر إلكتروني بمنتجات","store"],["مكان يقدم خدمة: صالون، أو عيادة، أو مقهى","place"],["أقدم خدمة بنفسي أو فريلانسر","solo"],["شركة أو جهة","company"]],next:"stage"},
+ stage:{q:"وين وصل حسابك؟",k:"stage",o:[["جديد، أو ما بديت فيه للحين","new"],["شغال، بس ما يجيب نتيجة","weak"],["شغال، وأبي أحد يكمل عني","ok"]],next:"need"},
+ need:{q:"وش تبي مني بالضبط؟",k:"need",o:[["أفهم وش الغلط، وأنفذ بنفسي","diag"],["محتوى مكتوب، وأنا أصمم وأنشر","plan"],["محتوى جاهز، وأنا بس أنشر","ready"],["تمسك الحساب كامل","manage"],["صور منتجات أو تصاميم بس","visual"]]},
+ size:{q:"كم مرة تبي تنزل في الأسبوع؟",k:"size",o:[["٣ إلى ٤ مرات",15],["٥ مرات",20],["كل يوم",30]]},
+ visual:{q:"وش تحتاج أكثر؟",k:"vis",o:[["صور لمنتجاتي","photos"],["واجهة متجري","storefront"],["تصاميم سوشال","social"],["تصاميم لإعلان","ads"],["بروفايل أو منيو","profile"]]}
+};
+var O={
+ diag:["جلسة التحويلة","٤٦٠ ريال (سعر يناير)","أراجع حسابك وأجهز لك ملف بالمشكلة والحل، ونطلع بخطة الشهر وأنت تنفذ."],
+ found:["باقة التأسيس","١٩٩٠ ريال لمنصة","أرتب حسابك كامل: بايو، وهايلايت، ومثبتات، واتجاه بصري، وصور منتجات، وخطة أول شهر."],
+ photo1:["جلسة المنتج","٤٥٠ ريال","٦ صور فخمة لمنتجك بدون تصوير."],
+ photo2:["جلسة الإطلاق","٨٥٠ ريال","١٢ صورة بأسلوب واحد، لمنتج جديد أو حملة."],
+ season:["جلسة الموسم","١٨٠٠ ريال","٢٥ صورة بأجواء المناسبة و٣ ريلز متحركة."],
+ reels:["ريلز المنتجات","٥٩٠ ريال","٤ ريلز قصيرة بدون تصوير."],
+ store:["واجهة المتجر","١٤٩٠ ريال","بنرات، وصور منتجات لين ٢٠ منتج، وأقسام بأسلوب واحد."],
+ kit:["هوية السوشال","٨٩٠ ريال","قوالب بهويتك في كانفا، تصمم فيها بنفسك وحسابك يظل موحد."],
+ social:["تصاميم السوشال","٩٩٠ ريال","١٠ تصاميم بهويتك، جاهزة تنشرها."],
+ ads:["تصاميم الإعلانات","٦٩٠ ريال","٦ تصاميم بمقاسات الإعلانات، بنسختين للمقارنة."],
+ profile:["البروفايل أو المنيو","١٢٩٠ ريال","ملف تعريفي أو منيو لين ١٢ صفحة."],
+ occasion:["تصاميم المناسبة","٧٩٠ ريال","٦ منشورات و٤ ستوريات وبنر للمتجر."]
+};
+function mo(lv,sz){return["باقة "+LV[lv]+"، "+ar(sz)+" قطعة",ar(P[lv][sz])+" ريال شهريًا لمنصة",{plan:"أكتب لك الخطة والأفكار والكابشنات، وأنت تصمم وتنشر.",ready:"أكتب وأصمم وأجهز الصور، وأنت بس تنشر.",manage:"أمسك الحساب كامل: محتوى، وتصميم، ونشر، وتقرير."}[lv]]}
+function qstart(){ST={};qask("type")}
+function qask(id){
+ var d=STEPS[id],n=Object.keys(ST).length+1,h='<span class="qstep">سؤال '+ar(n)+'</span><h3>'+d.q+'</h3><div class="qopts">';
+ d.o.forEach(function(o,i){h+='<button data-i="'+i+'">'+o[0]+'</button>'});
+ document.getElementById("qbody").innerHTML=h+'</div>';
+ document.querySelectorAll("#qbody .qopts button").forEach(function(b){b.onclick=function(){var o=d.o[+b.dataset.i];ST[d.k]=o[1];ST[d.k+"_t"]=o[0];route(id)}});
+}
+function route(id){
+ if(id==="type")return qask("stage");
+ if(id==="stage")return qask("need");
+ if(id==="need"){var v=ST.need;if(v==="visual")return qask("visual");if(v==="diag")return result();return qask("size")}
+ return result();
+}
+function result(){
+ var t=ST.type,st=ST.stage,nd=ST.need,best,alt,add=null,why2="";
+ if(nd==="diag"){best=O.diag;alt=st==="new"?O.found:mo("plan",15);why2=st==="new"?"لو تبي أرتب الحساب عنك بدل ما تنفذ بنفسك.":"لو تبي بعد الجلسة أحد يكتب لك كل شهر."}
+ else if(nd==="visual"){
+  var v=ST.vis;
+  if(v==="photos"){best=st==="new"?O.photo2:O.photo1;alt=O.season;why2="لو عندك موسم أو مناسبة قريبة."}
+  if(v==="storefront"){best=O.store;alt=O.photo2;why2="لو متجرك جاهز وتبي صور المنتجات بس."}
+  if(v==="social"){best=O.social;alt=O.kit;why2="لو تبي تصمم بنفسك بقوالب بهويتك، وتوفر."}
+  if(v==="ads"){best=O.ads;alt=O.photo1;why2="لو صور منتجاتك نفسها تحتاج ترقية قبل الإعلان."}
+  if(v==="profile"){best=O.profile;alt=O.kit;why2="لو تبي هوية موحدة لحساباتك بعد."}
+ } else {
+  var sz=ST.size,i=LVO.indexOf(nd);
+  if(st==="new"&&nd==="manage"){best=mo(nd,sz);best=[best[0],best[1],best[2]+" وترتيب حسابك هدية مع أول شهر."];alt=O.found;why2="لو تبي ترتب الحساب مرة وحدة وتكمل بنفسك."}
+  else if(st==="new"){best=O.found;alt=mo(nd,sz);why2="تبدأ فيها بعد التأسيس، أو مباشرة لو حسابك مرتب أصلًا."}
+  else{best=mo(nd,sz);alt=i>0?mo(LVO[i-1],sz):O.diag;why2=i>0?"نفس العدد بسعر أقل، وأنت تسوي جزء من الشغل.":"تفهم وش الغلط وتنفذ بنفسك، بتكلفة أقل."}
+ }
+ if(nd!=="visual"){
+  if(t==="store")add=O.photo1;else if(t==="place")add=O.reels;else if(t==="company")add=O.profile;else add=O.kit;
+ }
+ function card(o,lab,w,cls){return '<div class="qc '+cls+'"><span class="ql">'+lab+'</span><div class="qn">'+o[0]+'</div><div class="pr">'+o[1]+'</div><p>'+(w||o[2])+'</p><a target="_blank" href="'+wa("هلا فيّ، مشروعي "+ST.type_t+"، وطلع لي: "+o[0]+". أبي أعرف أكثر.")+'">احجزها</a></div>'}
+ var h='<span class="qstep">على حسب إجاباتك</span><h3>هذي أنسب خيارات لمشروعك</h3><div class="qcs">'+card(best,"الأنسب لك","","a")+card(alt,"خيار ثاني",alt[2]+" "+why2,"b")+'</div>';
+ if(add)h+='<div class="qadd"><b>إضافة تفيدك:</b> '+add[0]+' ('+add[1]+')، '+add[2]+'</div>';
+ h+='<div class="qres"><button id="qagain">أعيد الأسئلة</button></div>';
+ document.getElementById("qbody").innerHTML=h;
+ document.getElementById("qagain").onclick=qstart;
+}
+function qopen(){qstart();document.getElementById("qz").classList.add("on")}
+document.querySelectorAll(".quizopen").forEach(function(b){b.onclick=qopen});
+document.getElementById("qx").onclick=function(){document.getElementById("qz").classList.remove("on")};
+document.getElementById("qz").onclick=function(e){if(e.target.id==="qz")this.classList.remove("on")};
+document.querySelectorAll("[data-ask]").forEach(function(a){a.href=wa("هلا فيّ، أبي أطلب: "+a.dataset.ask+".");a.target="_blank"});
+
+function tab(t){document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t==t)});document.querySelectorAll(".tabp").forEach(function(p){p.hidden=p.dataset.t!=t})}
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
+document.querySelectorAll('a[href="#design"]').forEach(function(a){a.onclick=function(e){e.preventDefault();tab(2);document.getElementById("once").scrollIntoView({behavior:"smooth"})}});
+document.querySelectorAll(".svc ul").forEach(function(ul){var li=ul.querySelectorAll("li");if(li.length<=4)return;for(var i=3;i<li.length;i++)li[i].classList.add("hid");var b=document.createElement("button");b.className="more";b.textContent="+ "+ar(li.length-3)+" تفاصيل ثانية";b.onclick=function(){ul.querySelectorAll(".hid").forEach(function(x){x.classList.remove("hid")});b.remove()};ul.after(b)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
